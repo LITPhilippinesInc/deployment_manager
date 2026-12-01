@@ -30,7 +30,7 @@ class ServiceHealth extends Component {
             if ($m->url !== $this->url || $m->type !== $this->type) { $this->addError('url','Create a new monitor to change endpoint and preserve history.'); return; }
             (clone $q)->where('id',$this->editing)->update(['name'=>$this->name,'interval_minutes'=>$this->interval,'updated_at'=>now()]);
         } else {
-            if ($q->count()>=10) { $this->addError('name','Maximum 10 monitors per team.'); return; }
+            if ($q->count()>=100) { $this->addError('name','Maximum 100 monitors per team.'); return; }
             DB::table('lit_monitors')->insert(['team_id'=>currentTeam()->id,'name'=>$this->name,'url'=>$this->url,'type'=>$this->type,'interval_minutes'=>$this->interval,'created_at'=>now(),'updated_at'=>now()]);
         }
         $this->reset('name','url','editing','type','interval','showMonitorModal');

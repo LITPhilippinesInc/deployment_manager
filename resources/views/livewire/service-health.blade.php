@@ -31,10 +31,10 @@
     @foreach ($items as $item)
     @php $bars=$item['bars']; $counts=$item['counts']; $uptime=$item['uptime']; $latest=$item['latest']; @endphp
     <div wire:key="monitor-{{ $item['id'] ?? 'auth0' }}" class="rounded-lg border border-neutral-200 p-5 dark:border-white/10 dark:bg-surface">
-        <h2 class="font-semibold">{{ $item['id'] ? 'Custom monitor' : 'External provider' }}</h2>
+        <h2 class="text-xl font-semibold">{{ $item['name'] }}</h2>
         <p class="my-2 text-sm text-neutral-500">{{ $item['type']==='rss' ? 'Official announcements · RSS / Atom' : ($item['id'] ? 'HTTP endpoint reachability' : 'Status-page reachability only, not provider or tenant health.') }}</p>
         <div class="flex justify-between gap-4 py-4">
-            <div><div class="font-semibold">{{ $item['name'] }}</div><a class="text-sm underline" href="{{ $item['url'] }}" target="_blank" rel="noopener noreferrer">{{ $item['url'] }}</a></div>
+            <div><a class="text-sm underline" href="{{ $item['url'] }}" target="_blank" rel="noopener noreferrer">{{ $item['url'] }}</a></div>
             <div class="text-right text-sm">
                 @if (!$item['enabled'])
                     <span>Paused</span>
